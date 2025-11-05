@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Savings
+{% endblock %}
+
+{% block main %}
+<div class="container">
+    <div class="section">
+        {% if day and month and year %}
+            <h3>Savings In {{ day }}-{{ month }}-{{ year }}</h3>
+        {% elif month and year %}
+            <h3>Savings In {{ month }}-{{ year }}</h3>
+        {% else %}
+        <h3>Savings In {{ year }}</h3>
+        {% endif %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th class="text-start">Fund</th>
+                    <th class="text-end">Amount</th>
+                    <th class="text-end">Date</th>
+                    <th class="text-end"></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for saving in savings %}
+                    <tr>
+                        <td class="text-start">{{ saving["fund"] }}</td>
+                        <td class="text-end">{{ saving["amount"] | VND }}</td>
+                        <td class="text-end">{{ saving["day"] }}-{{ saving["month"] }}-{{ saving["year"] }}</td>
+                        <td>
+                            <form action="/delete_savings" method="post">
+                                <input name="delete_saving_id" type="hidden" value="{{ saving.id }}">
+                                <button type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td class="border-0 fw-bold text-start" colspan="1">TOTAL</td>
+                    {% if TOTAL %}
+                        <td class="border-0 text-end fw-bold">{{ TOTAL | VND }}</td>
+                    {% else %}
+                        <td class="border-0 text-end"></td>
+                    {% endif %}
+                    <td class="border-0 text-end"></td>
+                    <td class="border-0 text-end"></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+{% endblock %}

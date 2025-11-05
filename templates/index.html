@@ -1,0 +1,96 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Homepage
+{% endblock %}
+
+{% block main %}
+<div class="container">
+    <div class="section">
+        <h3>Dashboard {{ month }}-{{ year }}</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th class="text-end"></th>
+                    <th class="text-center">TOTAL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="text-start fw-bold">INCOME</td>
+                    {% if total_income %}
+                        <td class="text-center fw-bold">{{ total_income | VND }}</td>
+                    {% else %}
+                        <td class="text-center"></td>
+                    {% endif %}
+                </tr>
+                <tr>
+                    <td class="text-start fw-bold">EXPENSES</td>
+                    {% if total_expenses %}
+                        <td class="text-center fw-bold">{{ total_expenses | VND }}</td>
+                    {% else %}
+                        <td class="text-center"></td>
+                    {% endif %}
+                </tr>
+                <tr>
+                    <td class="text-start fw-bold">SAVINGS</td>
+                    {% if total_savings %}
+                        <td class="text-center fw-bold">{{ total_savings | VND }}</td>
+                    {% else %}
+                        <td class="text-center"></td>
+                    {% endif %}
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    {% if remaining_money >= 0 %}
+                        <td class="border-0 fw-bold text-start" colspan="1">FREE MONEY</td>
+                    {% else %}
+                        <td class="border-0 fw-bold text-start" colspan="1">IN DEBT</td>
+                    {% endif %}
+
+                    {% if remaining_money %}
+                        <td class="border-0 text-center fw-bold">{{ remaining_money | VND }}</td>
+                    {% else %}
+                        <td class="border-0 text-center"></td>
+                    {% endif %}
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+    <div class="section">
+        <h3>Saving Funds Progress</h3>
+        <table class="table" id="all_saving_funds_table">
+            <thead>
+                <tr>
+                    <th class="text-start">Name</th>
+                    <th class="text-center">Target</th>
+                    <th class="text-center">Progress</th>
+                    <th class="text-end"></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for fund in funds %}
+                    <tr>
+                        <td class="text-start">{{ fund["name"] }}</td>
+                        <td class="text-center">{{ fund["target"] | VND }}</td>
+                        <td>
+                            <div class="progress" role="progressbar" aria-label="Info example" aria-valuenow="{{ (fund.progress / fund.target) * 100 }}" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar bg-info text-dark" style="width: {{ (fund.progress / fund.target) * 100 }}%"></div>
+                            </div>
+                        </td>
+                        <td class="text-center"></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="section">
+        <h3>Dashboard Based On Date</h3>
+        <form action="/dashboard" method="POST">
+            <input autocomplete="off" name="month" placeholder="Month" type="number">
+            <input autocomplete="off" name="year" placeholder="Year" type="number">
+            <button type="submit">Show</button>
+        </form>
+    </div>
+{% endblock %}

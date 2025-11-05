@@ -1,0 +1,83 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Expenses Sheet
+{% endblock %}
+
+{% block main %}
+<div class="container">
+    <div class="section">
+        {% if day and month and year %}
+            <h3>Expenses In {{ day }}-{{ month }}-{{ year }}</h3>
+        {% elif month and year %}
+            <h3>Expenses In {{ month }}-{{ year }}</h3>
+        {% else %}
+        <h3>Expenses In {{ year }}</h3>
+        {% endif %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th class="text-start">Name</th>
+                    <th class="text-end">Date</th>
+                    <th class="text-end">Must have</th>
+                    <th class="text-end">Nice to have</th>
+                    <th class="text-end">Wasted</th>
+                    <th class="text-end"></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for expense1 in expenses1 %}
+                    <tr>
+                        <td class="text-start">{{ expense1["name"] }}</td>
+                        <td class="text-end">{{ expense1["day"] }}-{{ expense1["month"] }}-{{ expense1["year"] }}</td>
+                        {% if expense1["type"] == "Must have" %}
+                        <td class="text-end">{{ expense1["amount"] | VND }}</td>
+                        <td></td>
+                        <td></td>
+                        {% elif expense1["type"] == "Nice to have" %}
+                        <td></td>
+                        <td class="text-end">{{ expense1["amount"] | VND }}</td>
+                        <td></td>
+                        {% else %}
+                        <td></td>
+                        <td></td>
+                        <td class="text-end">{{ expense1["amount"] | VND }}</td>
+                        {% endif %}
+                        <td>
+                            <form action="/delete_expenses" method="post">
+                                <input name="delete_id" type="hidden" value="{{ expense1.id }}">
+                                <button type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td class="border-0 fw-bold text-start" colspan="1">TOTAL</td>
+                    {% if TOTAL %}
+                        <td class="border-0 text-end fw-bold">{{ TOTAL | VND }}</td>
+                    {% else %}
+                        <td class="border-0 text-end"></td>
+                    {% endif %}
+                    {% if MUST_HAVE %}
+                        <td class="border-0 text-end fw-bold">{{ MUST_HAVE | VND }}</td>
+                    {% else %}
+                        <td class="border-0 text-end"></td>
+                    {% endif %}
+                    {% if NICE_TO_HAVE %}
+                        <td class="border-0 text-end fw-bold">{{ NICE_TO_HAVE | VND }}</td>
+                    {% else %}
+                        <td class="border-0 text-end"></td>
+                    {% endif %}
+                    {% if WASTED %}
+                        <td class="border-0 text-end fw-bold">{{ WASTED | VND }}</td>
+                    {% else %}
+                        <td class="border-0 text-end"></td>
+                    {% endif %}
+                    <td class="border-0 text-end"></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+{% endblock %}

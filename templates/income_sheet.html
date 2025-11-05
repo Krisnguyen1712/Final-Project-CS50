@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Income Sheet
+{% endblock %}
+
+{% block main %}
+<div class="container">
+    <div class="section">
+        {% if day and month and year %}
+            <h3>Income Sources In {{ day }}-{{ month }}-{{ year }}</h3>
+        {% elif month and year %}
+            <h3>Income Sources In {{ month }}-{{ year }}</h3>
+        {% else %}
+        <h3>Income Sources In {{ year }}</h3>
+        {% endif %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th class="text-start">Name</th>
+                    <th class="text-end">Amount</th>
+                    <th class="text-end">Date</th>
+                    <th class="text-end"></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for income_source1 in income_sources1 %}
+                    <tr>
+                        <td class="text-start">{{ income_source1["name"] }}</td>
+                        <td class="text-end">{{ income_source1["amount"] | VND }}</td>
+                        <td class="text-end">{{ income_source1["day"] }}-{{ income_source1["month"] }}-{{ income_source1["year"] }}</td>
+                        <td>
+                            <form action="/delete_income" method="post">
+                                <input name="delete_id" type="hidden" value="{{ income_source1.id }}">
+                                <button type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td class="border-0 fw-bold text-start" colspan="1">TOTAL</td>
+                    {% if TOTAL %}
+                        <td class="border-0 text-end fw-bold">{{ TOTAL | VND }}</td>
+                    {% else %}
+                        <td class="border-0 fw-bold text-start"></td>
+                    {% endif %}
+                    <td class="border-0 fw-bold text-start"></td>
+                    <td class="border-0 fw-bold text-start"></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+{% endblock %}

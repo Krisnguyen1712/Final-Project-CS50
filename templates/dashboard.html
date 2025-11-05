@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Dashboard
+{% endblock %}
+
+{% block main %}
+<div class="container">
+    <div class="section">
+        <h3>Dashboard {{ month }}-{{ year }}</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th class="text-end"></th>
+                    <th class="text-center">TOTAL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="text-start fw-bold">INCOME</td>
+                    {% if total_income %}
+                        <td class="text-center fw-bold">{{ total_income | VND }}</td>
+                    {% else %}
+                        <td class="text-center"></td>
+                    {% endif %}
+                </tr>
+                <tr>
+                    <td class="text-start fw-bold">EXPENSES</td>
+                    {% if total_expenses %}
+                        <td class="text-center fw-bold">{{ total_expenses | VND }}</td>
+                    {% else %}
+                        <td class="text-center"></td>
+                    {% endif %}
+                </tr>
+                <tr>
+                    <td class="text-start fw-bold">SAVINGS</td>
+                    {% if total_savings %}
+                        <td class="text-center fw-bold">{{ total_savings | VND }}</td>
+                    {% else %}
+                        <td class="text-center"></td>
+                    {% endif %}
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    {% if remaining_money >= 0 %}
+                        <td class="border-0 fw-bold text-start" colspan="1">FREE MONEY</td>
+                    {% else %}
+                        <td class="border-0 fw-bold text-start" colspan="1">IN DEBT</td>
+                    {% endif %}
+
+                    {% if remaining_money %}
+                        <td class="border-0 text-center fw-bold">{{ remaining_money | VND }}</td>
+                    {% else %}
+                        <td class="border-0 text-center"></td>
+                    {% endif %}
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+{% endblock %}

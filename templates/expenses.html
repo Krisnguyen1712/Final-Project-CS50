@@ -1,0 +1,149 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Expenses
+{% endblock %}
+
+{% block main %}
+<div class="container">
+    <div class="section">
+
+        <h3>Add An Expense</h3>
+        <!-- TODO: Create a form for users to submit a name, a month, and a day -->
+        <form action="/expenses" method="POST">
+            <input autocomplete="off" name="name" placeholder="Name" type="text">
+            <input autocomplete="off" name="amount" placeholder="Amount-VND" type="number">
+            <input name="date" type="date">
+            <button type="submit">Add Expense</button>
+         </form>
+    </div>
+    <div class="section">
+        <h3>All Expenses</h3>
+        <table class="table" id="all_expenses_table">
+            <thead>
+                <tr>
+                    <th class="text-start">Name</th>
+                    <th class="text-end">Amount</th>
+                    <th class="text-end">Type</th>
+                    <th class="text-end">Date</th>
+                    <th class="text-end"></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for expense in expenses %}
+                    <tr>
+                        <td class="text-start">{{ expense["name"] }}</td>
+                        <td class="text-end">{{ expense["amount"] | VND }}</td>
+                        <td class="text-end">{{ expense["type"] }}</td>
+                        <td class="text-end">{{ expense["day"] }}-{{ expense["month"] }}-{{ expense["year"] }}</td>
+                        <td>
+                            <form action="/delete_expenses" method="post">
+                                <input name="delete_id" type="hidden" value="{{ expense.id }}">
+                                <button type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td class="border-0 fw-bold text-start" colspan="1">MUST HAVE</td>
+                    {% if MUST_HAVE %}
+                        <td class="border-0 text-end fw-bold">{{ MUST_HAVE | VND }}</td>
+                    {% else %}
+                        <td class="border-0 fw-bold text-start"></td>
+                    {% endif %}
+                    <td class="border-0 fw-bold text-start"></td>
+                    <td class="border-0 fw-bold text-start"></td>
+                    <td class="border-0 fw-bold text-start"></td>
+                </tr>
+                <tr>
+                    <td class="border-0 fw-bold text-start" colspan="1">NICE TO HAVE</td>
+                    {% if NICE_TO_HAVE %}
+                        <td class="border-0 text-end fw-bold">{{ NICE_TO_HAVE | VND }}</td>
+                    {% else %}
+                        <td class="border-0 fw-bold text-start"></td>
+                    {% endif %}
+                    <td class="border-0 fw-bold text-start"></td>
+                    <td class="border-0 fw-bold text-start"></td>
+                    <td class="border-0 fw-bold text-start"></td>
+                </tr>
+                <tr>
+                    <td class="border-0 fw-bold text-start" colspan="1">WASTED</td>
+                    {% if WASTED %}
+                        <td class="border-0 text-end fw-bold">{{ WASTED | VND }}</td>
+                    {% else %}
+                        <td class="border-0 fw-bold text-start"></td>
+                    {% endif %}
+                    <td class="border-0 fw-bold text-start"></td>
+                    <td class="border-0 fw-bold text-start"></td>
+                    <td class="border-0 fw-bold text-start"></td>
+                </tr>
+                <tr>
+                    <td class="border-0 fw-bold text-start" colspan="1">TOTAL</td>
+                    {% if TOTAL %}
+                        <td class="border-0 text-end fw-bold">{{ TOTAL | VND }}</td>
+                    {% else %}
+                        <td class="border-0 fw-bold text-start"></td>
+                    {% endif %}
+                    <td class="border-0 fw-bold text-start"></td>
+                    <td class="border-0 fw-bold text-start"></td>
+                    <td class="border-0 fw-bold text-start"></td>
+                </tr>
+            </tfoot>
+        </table>
+        <button id="show_hide_button1">Hide</button>
+    </div>
+
+    <div class="section">
+        <h3>Catagorize Expenses</h3>
+        <table class="table">
+            {% if expenses1 %}
+                <thead>
+                    <tr>
+                        <th class="text-start">Name</th>
+                        <th class="text-end">Amount</th>
+                        <th class="text-end">Date</th>
+                        <th class="text-center">Type</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for expense1 in expenses1 %}
+                        <tr>
+                            <td class="text-start">{{ expense1["name"] }}</td>
+                            <td class="text-end">{{ expense1["amount"] | VND }}</td>
+                            <td class="text-end">{{ expense1["day"] }}-{{ expense1["month"] }}-{{ expense1["year"] }}</td>
+                            <td>
+                                <form action="/catagorize_expenses" method="POST">
+                                    <input name="catagorize_id" type="hidden" value="{{ expense1.id }}">
+                                    <select class="form-select mx-auto w-auto" name="type">
+                                        <option selected disabled>None</option>
+                                        <option value="Must have">Must have</option>
+                                        <option value="Nice to have">Nice to have</option>
+                                        <option value="Wasted">Wasted</option>
+                                    </select>              
+                                    <button type="submit">Catagorize</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            {% else %}
+                <h5>Add an expense first</h5>
+            {% endif %}
+        </table>
+        
+    </div>
+
+    <div class="section">
+        <h3>Expenses Based On Date</h3>
+        <form action="/expenses_sheet" method="POST">
+            <input autocomplete="off" name="day" placeholder="Day" type="number">
+            <input autocomplete="off" name="month" placeholder="Month" type="number">
+            <input autocomplete="off" name="year" placeholder="Year" type="number">
+            <button type="submit">Show Spreadsheet</button>
+        </form>
+    </div>
+
+    
+{% endblock %}

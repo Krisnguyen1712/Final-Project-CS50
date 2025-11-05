@@ -1,0 +1,72 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Income
+{% endblock %}
+
+{% block main %}
+<div class="container">
+    <div class="section">
+
+        <h3>Add An Income Source</h3>
+        <!-- TODO: Create a form for users to submit a name, a month, and a day -->
+        <form action="/income" method="POST">
+            <input autocomplete="off" name="name" placeholder="Name" type="text">
+            <input autocomplete="off" name="amount" id="income_input" placeholder="Amount-VND" type="number">
+            <input name="date" type="date">
+            <button type="submit">Add Income</button>
+         </form>
+    </div>
+    <div class="section">
+        <h3>All Income Sources</h3>
+        
+        <table class="table" id="all_income_table">
+            <thead>
+                <tr>
+                    <th class="text-start">Name</th>
+                    <th class="text-end">Amount</th>
+                    <th class="text-end">Date</th>
+                    <th class="text-end"></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for income_source in income_sources %}
+                    <tr>
+                        <td class="text-start">{{ income_source["name"] }}</td>
+                        <td class="text-end">{{ income_source["amount"] | VND }}</td>
+                        <td class="text-end">{{ income_source["day"] }}-{{ income_source["month"] }}-{{ income_source["year"] }}</td>
+                        <td>
+                            <form action="/delete_income" method="post">
+                                <input name="delete_id" type="hidden" value="{{ income_source.id }}">
+                                <button type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td class="border-0 fw-bold text-start" colspan="1">TOTAL</td>
+                    {% if TOTAL %}
+                        <td class="border-0 text-end fw-bold">{{ TOTAL | VND }}</td>
+                    {% else %}
+                        <td class="border-0 fw-bold text-start"></td>
+                    {% endif %}
+                    <td class="border-0 fw-bold text-start"></td>
+                    <td class="border-0 fw-bold text-start"></td>
+                </tr>
+            </tfoot>
+        </table>
+        <button id="show_hide_button0">Hide</button>
+    </div>
+    <div class="section">
+        <h3>Income Sources Based On Date</h3>
+        <form action="/income_sheet" method="POST">
+            <input autocomplete="off" name="day" placeholder="Day" type="number">
+            <input autocomplete="off" name="month" placeholder="Month" type="number">
+            <input autocomplete="off" name="year" placeholder="Year" type="number">
+            <button type="submit">Show Spreadsheet</button>
+        </form>
+    </div>
+    
+{% endblock %}

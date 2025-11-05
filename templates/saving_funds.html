@@ -1,0 +1,134 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Saving Funds
+{% endblock %}
+
+{% block main %}
+<div class="container">
+    
+    <div class="section">
+        <h3>Add A Saving Fund</h3>
+        <form action="/saving_funds" method="POST">
+            <input autocomplete="off" name="name" placeholder="Name" type="text">
+            <input autocomplete="off" name="target" placeholder="Target-VND" type="number">
+            <input name="date" type="date">
+            <button type="submit">Add a saving fund</button>
+         </form>
+    </div>
+
+    <div class="section">
+        <h3>All Saving Funds</h3>
+        <table class="table" id="all_saving_funds_table">
+            <thead>
+                <tr>
+                    <th class="text-start">Name</th>
+                    <th class="text-end">Target</th>
+                    <th class="text-end">Progress</th>
+                    <th class="text-end">Date</th>
+                    <th class="text-end"></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for fund in funds %}
+                    <tr>
+                        <td class="text-start">{{ fund["name"] }}</td>
+                        <td class="text-end">{{ fund["target"] | VND }}</td>
+                        <td class="text-end">{{ fund["progress"] | VND }}</td>
+                        <td class="text-end">{{ fund["day"] }}-{{ fund["month"] }}-{{ fund["year"] }}</td>
+                        <td>
+                            <form action="/delete_funds" method="post">
+                                <input name="delete_fund_id" type="hidden" value="{{ fund.id }}">
+                                <button id="delete_fund" type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <button id="show_hide_button2">Hide</button>
+    </div>
+
+    <div class="section">
+        <h3>Add A Saving</h3>
+        {% if remaining_money > 0 %}
+            {% if funds %}
+                <h4>Your free money: {{ remaining_money | VND }}</h4>
+                <!-- TODO: Create a form for users to submit a name, a month, and a day -->
+                <form action="/add_saving" method="POST">
+                    <select class="form-select mx-auto w-auto" name="fund">
+                        <option selected disabled>Fund</option>
+                        {% for fund in funds %}
+                            <option value="{{ fund.id }}">{{ fund["name"] }}</option>
+                        {% endfor %}
+                    </select>
+                    <input autocomplete="off" name="amount" placeholder="Amount-VND" type="number"> 
+                    <input name="date" type="date">
+                    <button type="submit">Add a saving</button>
+                </form>
+            {% else %}
+                <h4>Your free money: {{ remaining_money | VND }}</h4>
+                <h5>Let's add a saving fund first</h5>
+            {% endif %}
+        {% elif remaining_money == 0 %}
+            <h4>You have 0VND to save</h4>
+            <h5>Let's make more money</h5>
+        {% else %}
+            <h4>You are in debt: {{ remaining_money | VND }}</h4>
+            <h5>Increase income and reduce expenses before thinking about saving</h5>
+        {% endif %}
+
+    </div>
+    <div class="section">
+        <h3>All Savings</h3>
+        <table class="table" id="all_savings_table">
+            <thead>
+                <tr>
+                    <th class="text-start">Fund</th>
+                    <th class="text-end">Amount</th>
+                    <th class="text-end">Date</th>
+                    <th class="text-end"></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for saving in savings %}
+                    <tr>
+                        <td class="text-start">{{ saving["fund"] }}</td>
+                        <td class="text-end">{{ saving["amount"] | VND }}</td>
+                        <td class="text-end">{{ saving["day"] }}-{{ saving["month"] }}-{{ saving["year"] }}</td>
+                        <td>
+                            <form action="/delete_savings" method="post">
+                                <input name="delete_saving_id" type="hidden" value="{{ saving.id }}">
+                                <button type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td class="border-0 fw-bold text-start">TOTAL</td>
+                    {% if TOTAL %}
+                        <td class="border-0 text-end fw-bold">{{ TOTAL | VND }}</td>
+                    {% else %}
+                        <td class="border-0 text-end"></td>
+                    {% endif %}
+                    <td class="border-0 text-end"></td>
+                    <td class="border-0 text-end"></td>
+                </tr>
+            </tfoot>
+        </table>
+        <button id="show_hide_button3">Hide</button>
+    </div>
+
+    <div class="section">
+        <h3>Savings Based On Date</h3>
+        <form action="/savings_sheet" method="POST">
+            <input autocomplete="off" name="day" placeholder="Day" type="number">
+            <input autocomplete="off" name="month" placeholder="Month" type="number">
+            <input autocomplete="off" name="year" placeholder="Year" type="number">
+            <button type="submit">Show Spreadsheet</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
